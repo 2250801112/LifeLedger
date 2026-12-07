@@ -1,0 +1,37 @@
+spring:
+  application:
+    name: gateway-service
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          public-key-location: ${LIFELEDGER_JWT_PUBLIC_KEY_LOCATION}
+  web:
+    resources:
+      add-mappings: false
+  cloud:
+    gateway:
+      httpclient:
+        connect-timeout: 2000
+        response-timeout: 10s
+
+lifeledger:
+  jwt:
+    issuer: ${LIFELEDGER_JWT_ISSUER}
+  gateway:
+    user-uri: ${LIFELEDGER_USER_URI:http://127.0.0.1:8082}
+    ledger-uri: ${LIFELEDGER_LEDGER_URI:http://127.0.0.1:8081}
+    analysis-uri: ${LIFELEDGER_ANALYSIS_URI:http://127.0.0.1:8083}
+    notification-uri: ${LIFELEDGER_NOTIFICATION_URI:http://127.0.0.1:8084}
+
+management:
+  endpoints:
+    web:
+      discovery:
+        enabled: false
+      exposure:
+        include: health
+
+server:
+  address: 127.0.0.1
+  port: 8080

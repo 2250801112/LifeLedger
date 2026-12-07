@@ -1,0 +1,16 @@
+spring:
+  rabbitmq:
+    host: ${LIFELEDGER_RABBITMQ_HOST:127.0.0.1}
+    port: ${LIFELEDGER_RABBITMQ_PORT:5672}
+    username: ${LIFELEDGER_RABBITMQ_USERNAME}
+    password: ${LIFELEDGER_RABBITMQ_PASSWORD}
+    connection-timeout: 3000
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    template:
+      mandatory: true
+
+management:
+  health:
+    rabbit:
+      enabled: true

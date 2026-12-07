@@ -1,0 +1,3 @@
+lifeledger:
+  auth:
+    secure-cookie: false

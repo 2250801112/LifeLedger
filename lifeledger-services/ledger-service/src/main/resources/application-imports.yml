@@ -1,0 +1,31 @@
+spring:
+  rabbitmq:
+    host: ${LIFELEDGER_RABBITMQ_HOST:127.0.0.1}
+    port: ${LIFELEDGER_RABBITMQ_PORT:5672}
+    username: ${LIFELEDGER_RABBITMQ_USERNAME}
+    password: ${LIFELEDGER_RABBITMQ_PASSWORD}
+    connection-timeout: 3000
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    template:
+      mandatory: true
+    listener:
+      simple:
+        default-requeue-rejected: false
+        retry:
+          enabled: true
+          max-attempts: 3
+          initial-interval: 1s
+          multiplier: 2
+
+management:
+  health:
+    rabbit:
+      enabled: true
+
+lifeledger:
+  imports:
+    endpoint: ${LIFELEDGER_MINIO_ENDPOINT:http://127.0.0.1:9000}
+    access-key: ${LIFELEDGER_MINIO_ACCESS_KEY}
+    secret-key: ${LIFELEDGER_MINIO_SECRET_KEY}
+    bucket: ${LIFELEDGER_MINIO_BUCKET:lifeledger-imports}

@@ -1,0 +1,22 @@
+name: lifeledger-governance
+
+services:
+  nacos:
+    image: nacos/nacos-server:v2.5.5
+    ports:
+      - "127.0.0.1:${LIFELEDGER_NACOS_HTTP_PORT:-8848}:8848"
+      - "127.0.0.1:${LIFELEDGER_NACOS_GRPC_PORT:-9848}:9848"
+    environment:
+      MODE: standalone
+      NACOS_AUTH_ENABLE: "true"
+      NACOS_AUTH_TOKEN: "${LIFELEDGER_NACOS_AUTH_TOKEN:?Set LIFELEDGER_NACOS_AUTH_TOKEN}"
+      NACOS_AUTH_IDENTITY_KEY: "${LIFELEDGER_NACOS_IDENTITY_KEY:?Set LIFELEDGER_NACOS_IDENTITY_KEY}"
+      NACOS_AUTH_IDENTITY_VALUE: "${LIFELEDGER_NACOS_IDENTITY_VALUE:?Set LIFELEDGER_NACOS_IDENTITY_VALUE}"
+      JVM_XMS: "256m"
+      JVM_XMX: "512m"
+      JVM_XMN: "128m"
+    volumes:
+      - nacos-data:/home/nacos/data
+
+volumes:
+  nacos-data:

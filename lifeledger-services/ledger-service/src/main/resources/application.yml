@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: ledger-service
+  datasource:
+    hikari:
+      connection-timeout: 3000
+      validation-timeout: 1000
+      data-source-properties:
+        connectTimeout: 2000
+        socketTimeout: 5000
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 11MB
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+      fail-on-trailing-tokens: true
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          public-key-location: ${LIFELEDGER_JWT_PUBLIC_KEY_LOCATION}
+
+lifeledger:
+  jwt:
+    issuer: ${LIFELEDGER_JWT_ISSUER}
+
+springdoc:
+  paths-to-match: /api/v1/**
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+server:
+  address: 127.0.0.1
+  port: 8081
+
+management:
+  health:
+    rabbit:
+      enabled: false

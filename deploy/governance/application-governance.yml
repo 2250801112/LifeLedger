@@ -1,0 +1,21 @@
+spring:
+  config:
+    import: "nacos:lifeledger-governance.yml?group=LIFELEDGER&refreshEnabled=false"
+  cloud:
+    nacos:
+      config:
+        server-addr: ${LIFELEDGER_NACOS_SERVER_ADDR:127.0.0.1:8848}
+        namespace: lifeledger
+        username: ${LIFELEDGER_NACOS_USERNAME}
+        password: ${LIFELEDGER_NACOS_PASSWORD}
+      discovery:
+        server-addr: ${LIFELEDGER_NACOS_SERVER_ADDR:127.0.0.1:8848}
+        namespace: lifeledger
+        username: ${LIFELEDGER_NACOS_USERNAME}
+        password: ${LIFELEDGER_NACOS_PASSWORD}
+        group: LIFELEDGER
+        ip: ${LIFELEDGER_NACOS_INSTANCE_IP:127.0.0.1}
+    gateway:
+      discovery:
+        locator:
+          enabled: false

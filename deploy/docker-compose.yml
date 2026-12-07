@@ -1,0 +1,64 @@
+name: lifeledger
+
+services:
+  mysql:
+    image: mysql:8.4.13
+    ports:
+      - "127.0.0.1:3307:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: "${LIFELEDGER_MYSQL_ROOT_PASSWORD:?Set LIFELEDGER_MYSQL_ROOT_PASSWORD}"
+      MYSQL_DATABASE: ledger_db
+      MYSQL_USER: lifeledger_ledger
+      MYSQL_PASSWORD: "${LIFELEDGER_LEDGER_DB_PASSWORD:?Set LIFELEDGER_LEDGER_DB_PASSWORD}"
+      LIFELEDGER_USER_DB_PASSWORD: "${LIFELEDGER_USER_DB_PASSWORD:?Set LIFELEDGER_USER_DB_PASSWORD}"
+      LIFELEDGER_ANALYSIS_DB_PASSWORD: "${LIFELEDGER_ANALYSIS_DB_PASSWORD:?Set LIFELEDGER_ANALYSIS_DB_PASSWORD}"
+      LIFELEDGER_NOTIFICATION_DB_PASSWORD: "${LIFELEDGER_NOTIFICATION_DB_PASSWORD:?Set LIFELEDGER_NOTIFICATION_DB_PASSWORD}"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./mysql/create-user-db.sh:/docker-entrypoint-initdb.d/20-create-user-db.sh:ro
+      - ./mysql/create-statistics-dbs.sh:/docker-entrypoint-initdb.d/30-create-statistics-dbs.sh:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--silent"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+      start_period: 30s
+
+  rabbitmq:
+    image: rabbitmq:4.1.8-management-alpine
+    profiles: [imports, statistics]
+    ports:
+      - "127.0.0.1:5672:5672"
+    environment:
+      RABBITMQ_DEFAULT_USER: "${LIFELEDGER_RABBITMQ_USERNAME:-lifeledger}"
+      RABBITMQ_DEFAULT_PASS: "${LIFELEDGER_RABBITMQ_PASSWORD:-}"
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "su-exec", "rabbitmq", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  minio:
+    build: ./minio
+    image: lifeledger-minio:2025-10-15
+    profiles: [imports]
+    command: ["server", "/data"]
+    ports:
+      - "127.0.0.1:9000:9000"
+    environment:
+      MINIO_ROOT_USER: "${LIFELEDGER_MINIO_ACCESS_KEY:-}"
+      MINIO_ROOT_PASSWORD: "${LIFELEDGER_MINIO_SECRET_KEY:-}"
+    volumes:
+      - minio-data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:9000/minio/health/live"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+
+volumes:
+  mysql-data:
+  rabbitmq-data:
+  minio-data:

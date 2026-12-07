@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: notification-service
+  datasource:
+    hikari:
+      connection-timeout: 3000
+      validation-timeout: 1000
+      data-source-properties:
+        connectTimeout: 2000
+        socketTimeout: 5000
+  jackson:
+    deserialization:
+      fail-on-trailing-tokens: true
+  rabbitmq:
+    host: ${LIFELEDGER_RABBITMQ_HOST:127.0.0.1}
+    port: ${LIFELEDGER_RABBITMQ_PORT:5672}
+    username: ${LIFELEDGER_RABBITMQ_USERNAME}
+    password: ${LIFELEDGER_RABBITMQ_PASSWORD}
+    connection-timeout: 3000
+    listener:
+      simple:
+        default-requeue-rejected: false
+        retry:
+          enabled: true
+          max-attempts: 3
+          initial-interval: 1s
+          multiplier: 2
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          public-key-location: ${LIFELEDGER_JWT_PUBLIC_KEY_LOCATION}
+
+lifeledger:
+  jwt:
+    issuer: ${LIFELEDGER_JWT_ISSUER}
+
+springdoc:
+  paths-to-match: /api/v1/**
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+server:
+  address: 127.0.0.1
+  port: 8084

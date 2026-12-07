@@ -1,0 +1,4 @@
+target/
+/lifeledger-web/node_modules/
+/lifeledger-web/dist/
+/deploy/.env

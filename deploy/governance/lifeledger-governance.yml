@@ -1,0 +1,6 @@
+lifeledger:
+  gateway:
+    user-uri: lb://user-service
+    ledger-uri: lb://ledger-service
+    analysis-uri: lb://analysis-service
+    notification-uri: lb://notification-service
